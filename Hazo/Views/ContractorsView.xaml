@@ -1,0 +1,107 @@
+<UserControl x:Class="Hazo.Views.ContractorsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <materialDesign:DialogHost IsOpen="{Binding IsDialogOpen}" CloseOnClickAway="True">
+        <materialDesign:DialogHost.DialogContent>
+            <Border Background="{StaticResource CardBackground}" Padding="30" CornerRadius="12" MinWidth="500">
+                <StackPanel>
+                    <TextBlock FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,20">
+                        <TextBlock.Style>
+                            <Style TargetType="TextBlock">
+                                <Setter Property="Text" Value="Добавить контрагента"/>
+                                <Style.Triggers>
+                                    <DataTrigger Binding="{Binding IsEditMode}" Value="True">
+                                        <Setter Property="Text" Value="Редактировать контрагента"/>
+                                    </DataTrigger>
+                                </Style.Triggers>
+                            </Style>
+                        </TextBlock.Style>
+                    </TextBlock>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Название" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding DName}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="ИНН" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding DInn}"/>
+                        </StackPanel>
+                    </Grid>
+                    <Grid Margin="0,12,0,0">
+                        <Grid.ColumnDefinitions><ColumnDefinition Width="*"/><ColumnDefinition Width="12"/><ColumnDefinition Width="*"/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Контактное лицо" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding DContact}"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Телефон" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding DPhone}"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Email" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,12,0,4"/>
+                    <TextBox Text="{Binding DEmail}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Адрес" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding DAddress}" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Отмена" Style="{StaticResource MaterialDesignFlatButton}" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Margin="0,0,12,0"/>
+                        <Button Content="Сохранить" Style="{StaticResource AccentButton}" Command="{Binding SaveCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </materialDesign:DialogHost.DialogContent>
+
+        <Grid Margin="32,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Контрагенты" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="Клиенты и поставщики предприятия" Foreground="{StaticResource TextSecondary}" FontSize="13" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource AccentButton}" Command="{Binding OpenAddDialogCommand}" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal"><materialDesign:PackIcon Kind="Plus" Margin="0,0,6,0"/><TextBlock Text="Добавить контрагента"/></StackPanel>
+                </Button>
+            </Grid>
+
+            <TextBox Grid.Row="1" Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Margin="0,0,0,16"
+                     materialDesign:HintAssist.Hint="Поиск по названию или ИНН..." Width="350" HorizontalAlignment="Left"/>
+
+            <DataGrid Grid.Row="2" ItemsSource="{Binding Contractors}" SelectedItem="{Binding SelectedContractor}" AutoGenerateColumns="False"
+                      IsReadOnly="True" CanUserAddRows="False" GridLinesVisibility="None" Background="Transparent"
+                      Foreground="{StaticResource TextPrimary}" BorderThickness="0" RowBackground="Transparent" AlternatingRowBackground="#2A2E3A">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Название" Binding="{Binding Name}" Width="*"/>
+                    <DataGridTextColumn Header="ИНН" Binding="{Binding Inn}" Width="120"/>
+                    <DataGridTextColumn Header="Контактное лицо" Binding="{Binding ContactPerson}" Width="*"/>
+                    <DataGridTextColumn Header="Телефон" Binding="{Binding Phone}" Width="130"/>
+                    <DataGridTextColumn Header="Email" Binding="{Binding Email}" Width="160"/>
+                    <DataGridTextColumn Header="Адрес" Binding="{Binding Address}" Width="*"/>
+                    <DataGridTemplateColumn Header="Действия" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4"
+                                            Command="{Binding DataContext.OpenEditDialogCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}" ToolTip="Редактировать">
+                                        <materialDesign:PackIcon Kind="Pencil" Width="18" Height="18"/>
+                                    </Button>
+                                    <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4"
+                                            Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}" ToolTip="Удалить" Foreground="#E05050">
+                                        <materialDesign:PackIcon Kind="Delete" Width="18" Height="18"/>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </materialDesign:DialogHost>
+</UserControl>

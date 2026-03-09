@@ -1,0 +1,13 @@
+{
+  "version": 2,
+  "dgSpecHash": "UnA/pXmKKJc=",
+  "success": true,
+  "projectFilePath": "C:\\Users\\Ernesto\\Desktop\\\uD835\uDC88\uD835\uDC96\uD835\uDC8A\uD835\uDC99\uD835\uDC90\uD835\uDC95\uD835\uDC8A\uD835\uDC84\\ResetPasswords\\ResetPasswords.csproj",
+  "expectedPackageFiles": [
+    "C:\\Users\\Ernesto\\.nuget\\packages\\bcrypt.net-next\\4.1.0\\bcrypt.net-next.4.1.0.nupkg.sha512",
+    "C:\\Users\\Ernesto\\.nuget\\packages\\microsoft.extensions.dependencyinjection.abstractions\\8.0.0\\microsoft.extensions.dependencyinjection.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\Ernesto\\.nuget\\packages\\microsoft.extensions.logging.abstractions\\8.0.0\\microsoft.extensions.logging.abstractions.8.0.0.nupkg.sha512",
+    "C:\\Users\\Ernesto\\.nuget\\packages\\npgsql\\8.0.6\\npgsql.8.0.6.nupkg.sha512"
+  ],
+  "logs": []
+}

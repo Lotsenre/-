@@ -1,0 +1,102 @@
+<UserControl x:Class="Hazo.Views.ProductsView"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes">
+    <materialDesign:DialogHost IsOpen="{Binding IsDialogOpen}" CloseOnClickAway="True">
+        <materialDesign:DialogHost.DialogContent>
+            <Border Background="{StaticResource CardBackground}" Padding="30" CornerRadius="12" MinWidth="500">
+                <StackPanel>
+                    <TextBlock Text="Добавить продукцию" FontSize="18" FontWeight="SemiBold" Foreground="White" Margin="0,0,0,20"/>
+                    <TextBlock Text="Артикул" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding DSku}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Наименование" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding DName}" Margin="0,0,0,12"/>
+                    <Grid>
+                        <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="12"/><ColumnDefinition/></Grid.ColumnDefinitions>
+                        <StackPanel>
+                            <TextBlock Text="Категория" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                            <ComboBox ItemsSource="{Binding Categories}" SelectedValue="{Binding DCategoryId}" SelectedValuePath="Id" DisplayMemberPath="Name"/>
+                        </StackPanel>
+                        <StackPanel Grid.Column="2">
+                            <TextBlock Text="Ед. измерения" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                            <TextBox Text="{Binding DUnit}"/>
+                        </StackPanel>
+                    </Grid>
+                    <TextBlock Text="Вес (кг)" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,12,0,4"/>
+                    <TextBox Text="{Binding DWeight}" Margin="0,0,0,12"/>
+                    <TextBlock Text="Описание" Foreground="{StaticResource TextSecondary}" FontSize="11" Margin="0,0,0,4"/>
+                    <TextBox Text="{Binding DDescription}" MinHeight="60" TextWrapping="Wrap" AcceptsReturn="True" Margin="0,0,0,20"/>
+                    <StackPanel Orientation="Horizontal" HorizontalAlignment="Right">
+                        <Button Content="Отмена" Style="{StaticResource MaterialDesignFlatButton}" Command="{x:Static materialDesign:DialogHost.CloseDialogCommand}" Margin="0,0,12,0"/>
+                        <Button Content="Сохранить" Style="{StaticResource AccentButton}" Command="{Binding SaveCommand}"/>
+                    </StackPanel>
+                </StackPanel>
+            </Border>
+        </materialDesign:DialogHost.DialogContent>
+
+        <Grid Margin="32,24">
+            <Grid.RowDefinitions>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="Auto"/>
+                <RowDefinition Height="*"/>
+            </Grid.RowDefinitions>
+            <Grid Grid.Row="0" Margin="0,0,0,20">
+                <Grid.ColumnDefinitions><ColumnDefinition/><ColumnDefinition Width="Auto"/></Grid.ColumnDefinitions>
+                <StackPanel>
+                    <TextBlock Text="Продукция" FontSize="22" FontWeight="Bold" Foreground="{StaticResource TextPrimary}"/>
+                    <TextBlock Text="Справочник готовой продукции предприятия" Foreground="{StaticResource TextSecondary}" FontSize="13" Margin="0,4,0,0"/>
+                </StackPanel>
+                <Button Grid.Column="1" Style="{StaticResource AccentButton}" Command="{Binding OpenAddDialogCommand}" VerticalAlignment="Top">
+                    <StackPanel Orientation="Horizontal">
+                        <materialDesign:PackIcon Kind="Plus" Margin="0,0,6,0"/><TextBlock Text="Добавить продукт"/>
+                    </StackPanel>
+                </Button>
+            </Grid>
+            <StackPanel Grid.Row="1" Orientation="Horizontal" Margin="0,0,0,16">
+                <TextBox Text="{Binding SearchText, UpdateSourceTrigger=PropertyChanged}" Width="280"
+                         materialDesign:HintAssist.Hint="Поиск по названию или артикулу..." Margin="0,0,12,0"
+                         VerticalAlignment="Center"/>
+                <ComboBox ItemsSource="{Binding Categories}" SelectedValue="{Binding FilterCategoryId}" SelectedValuePath="Id"
+                          DisplayMemberPath="Name" materialDesign:HintAssist.Hint="Все категории" Width="180" Margin="0,0,4,0"
+                          materialDesign:TextFieldAssist.DecorationVisibility="Hidden"
+                          materialDesign:HintAssist.IsFloating="False"
+                          Background="Transparent"
+                          VerticalAlignment="Center" VerticalContentAlignment="Center"/>
+                <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4" ToolTip="Сбросить фильтр"
+                        Command="{Binding ResetCategoryFilterCommand}" Margin="0,0,12,0">
+                    <materialDesign:PackIcon Kind="FilterOff" Width="16" Height="16"/>
+                </Button>
+                <TextBlock Text="{Binding TotalCount, StringFormat='Всего: {0} позиций'}" Foreground="{StaticResource TextSecondary}" VerticalAlignment="Center"/>
+            </StackPanel>
+            <DataGrid Grid.Row="2" ItemsSource="{Binding Products}" SelectedItem="{Binding SelectedProduct}" AutoGenerateColumns="False"
+                      IsReadOnly="True" CanUserAddRows="False" GridLinesVisibility="None" Background="Transparent"
+                      Foreground="{StaticResource TextPrimary}" BorderThickness="0" RowBackground="Transparent" AlternatingRowBackground="#2A2E3A">
+                <DataGrid.Columns>
+                    <DataGridTextColumn Header="Артикул" Binding="{Binding Sku}" Width="100"/>
+                    <DataGridTextColumn Header="Наименование" Binding="{Binding Name}" Width="2*"/>
+                    <DataGridTextColumn Header="Категория" Binding="{Binding Category.Name}" Width="*"/>
+                    <DataGridTextColumn Header="Ед. изм." Binding="{Binding Unit}" Width="80"/>
+                    <DataGridTextColumn Header="Вес (кг)" Binding="{Binding WeightKg, StringFormat=N2}" Width="90"/>
+                    <DataGridTemplateColumn Header="Действия" Width="100">
+                        <DataGridTemplateColumn.CellTemplate>
+                            <DataTemplate>
+                                <StackPanel Orientation="Horizontal">
+                                    <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4"
+                                            Command="{Binding DataContext.OpenEditDialogCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}">
+                                        <materialDesign:PackIcon Kind="Pencil" Width="18" Height="18"/>
+                                    </Button>
+                                    <Button Style="{StaticResource MaterialDesignFlatButton}" Padding="4"
+                                            Command="{Binding DataContext.DeleteCommand, RelativeSource={RelativeSource AncestorType=DataGrid}}"
+                                            CommandParameter="{Binding}">
+                                        <materialDesign:PackIcon Kind="Delete" Width="18" Height="18"/>
+                                    </Button>
+                                </StackPanel>
+                            </DataTemplate>
+                        </DataGridTemplateColumn.CellTemplate>
+                    </DataGridTemplateColumn>
+                </DataGrid.Columns>
+            </DataGrid>
+        </Grid>
+    </materialDesign:DialogHost>
+</UserControl>

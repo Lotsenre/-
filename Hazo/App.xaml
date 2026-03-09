@@ -1,0 +1,112 @@
+<Application x:Class="Hazo.App"
+             xmlns="http://schemas.microsoft.com/winfx/2006/xaml/presentation"
+             xmlns:x="http://schemas.microsoft.com/winfx/2006/xaml"
+             xmlns:materialDesign="http://materialdesigninxaml.net/winfx/xaml/themes"
+             xmlns:converters="clr-namespace:Hazo.Converters">
+    <Application.Resources>
+        <ResourceDictionary>
+            <ResourceDictionary.MergedDictionaries>
+                <materialDesign:BundledTheme BaseTheme="Dark" PrimaryColor="BlueGrey" SecondaryColor="DeepOrange" />
+                <ResourceDictionary Source="pack://application:,,,/MaterialDesignThemes.Wpf;component/Themes/MaterialDesign2.Defaults.xaml" />
+            </ResourceDictionary.MergedDictionaries>
+
+            <!-- Палитра из макета -->
+            <Color x:Key="PageBg">#272B3F</Color>
+            <Color x:Key="CardBg">#424869</Color>
+            <Color x:Key="NavBg">#424869</Color>
+            <Color x:Key="NavLogoBg">#373C58</Color>
+            <Color x:Key="LoginBg">#373C58</Color>
+            <Color x:Key="TableHeaderBg">#373C58</Color>
+            <Color x:Key="Accent">#A08A81</Color>
+            <Color x:Key="AccentDark">#8B7469</Color>
+            <Color x:Key="TextPrimaryColor">#D7D7D6</Color>
+            <Color x:Key="TextSecondaryColor">#595D66</Color>
+            <Color x:Key="NavTextColor">#B7B8BB</Color>
+            <Color x:Key="NavTextActiveColor">#D7D7D6</Color>
+            <Color x:Key="ActiveNavItemBg">#595D6640</Color>
+            <Color x:Key="DividerColor">#595D6620</Color>
+            <Color x:Key="InputBg">#595D6630</Color>
+            <Color x:Key="GreenColor">#4CAF82</Color>
+            <Color x:Key="OrangeColor">#F5A623</Color>
+            <Color x:Key="RedColor">#E05050</Color>
+
+            <SolidColorBrush x:Key="PageBackground" Color="{StaticResource PageBg}"/>
+            <SolidColorBrush x:Key="CardBackground" Color="{StaticResource CardBg}"/>
+            <SolidColorBrush x:Key="NavBackground" Color="{StaticResource NavBg}"/>
+            <SolidColorBrush x:Key="NavLogoBackground" Color="{StaticResource NavLogoBg}"/>
+            <SolidColorBrush x:Key="LoginBackground" Color="{StaticResource LoginBg}"/>
+            <SolidColorBrush x:Key="TableHeaderBackground" Color="{StaticResource TableHeaderBg}"/>
+            <SolidColorBrush x:Key="AccentBrush" Color="{StaticResource Accent}"/>
+            <SolidColorBrush x:Key="AccentDarkBrush" Color="{StaticResource AccentDark}"/>
+            <SolidColorBrush x:Key="TextPrimary" Color="{StaticResource TextPrimaryColor}"/>
+            <SolidColorBrush x:Key="TextSecondary" Color="{StaticResource TextSecondaryColor}"/>
+            <SolidColorBrush x:Key="NavText" Color="{StaticResource NavTextColor}"/>
+            <SolidColorBrush x:Key="NavTextActive" Color="{StaticResource NavTextActiveColor}"/>
+            <SolidColorBrush x:Key="ActiveNavItemBackground" Color="{StaticResource ActiveNavItemBg}"/>
+            <SolidColorBrush x:Key="DividerBrush" Color="{StaticResource DividerColor}"/>
+            <SolidColorBrush x:Key="InputBackground" Color="{StaticResource InputBg}"/>
+            <SolidColorBrush x:Key="GreenBrush" Color="{StaticResource GreenColor}"/>
+            <SolidColorBrush x:Key="OrangeBrush" Color="{StaticResource OrangeColor}"/>
+            <SolidColorBrush x:Key="RedBrush" Color="{StaticResource RedColor}"/>
+
+            <!-- Обратная совместимость старых ключей -->
+            <SolidColorBrush x:Key="AppBackground" Color="{StaticResource PageBg}"/>
+            <SolidColorBrush x:Key="BlueAthraciteBrush" Color="{StaticResource NavBg}"/>
+            <SolidColorBrush x:Key="AlaskaGrayBrush" Color="{StaticResource TextSecondaryColor}"/>
+            <SolidColorBrush x:Key="CinereousBrush" Color="{StaticResource Accent}"/>
+            <SolidColorBrush x:Key="CloudySkyBrush" Color="{StaticResource NavTextColor}"/>
+            <SolidColorBrush x:Key="ConcertoBrush" Color="{StaticResource TextPrimaryColor}"/>
+
+            <!-- Конвертеры -->
+            <converters:StatusToColorConverter x:Key="StatusToColorConverter"/>
+            <converters:StatusToTextConverter x:Key="StatusToTextConverter"/>
+            <converters:BoolToVisibilityConverter x:Key="BoolToVisibility"/>
+            <converters:NotNullToVisibilityConverter x:Key="NotNullToVisibility"/>
+            <converters:IntToVisibilityConverter x:Key="IntToVisibility"/>
+
+            <!-- Стиль карточки -->
+            <Style x:Key="HazoCard" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CardBackground}"/>
+                <Setter Property="CornerRadius" Value="12"/>
+                <Setter Property="Padding" Value="20"/>
+            </Style>
+
+            <!-- Акцентная кнопка -->
+            <Style x:Key="AccentButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatMidBgButton}">
+                <Setter Property="Background" Value="{StaticResource AccentBrush}"/>
+                <Setter Property="Foreground" Value="#272B36"/>
+                <Setter Property="FontWeight" Value="SemiBold"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="18,8"/>
+                <Setter Property="Height" Value="Auto"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8"/>
+            </Style>
+
+            <!-- Кнопка экспорта (серая) -->
+            <Style x:Key="OutlineButton" TargetType="Button" BasedOn="{StaticResource MaterialDesignFlatMidBgButton}">
+                <Setter Property="Background" Value="{StaticResource CardBackground}"/>
+                <Setter Property="Foreground" Value="{StaticResource NavText}"/>
+                <Setter Property="FontSize" Value="13"/>
+                <Setter Property="Padding" Value="18,8"/>
+                <Setter Property="Height" Value="Auto"/>
+                <Setter Property="VerticalContentAlignment" Value="Center"/>
+                <Setter Property="materialDesign:ButtonAssist.CornerRadius" Value="8"/>
+            </Style>
+
+            <!-- Стиль фильтр-чипа -->
+            <Style x:Key="FilterChip" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource CardBackground}"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="14,8"/>
+                <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+            <Style x:Key="FilterChipActive" TargetType="Border">
+                <Setter Property="Background" Value="{StaticResource ActiveNavItemBackground}"/>
+                <Setter Property="CornerRadius" Value="8"/>
+                <Setter Property="Padding" Value="14,8"/>
+                <Setter Property="Cursor" Value="Hand"/>
+            </Style>
+        </ResourceDictionary>
+    </Application.Resources>
+</Application>
